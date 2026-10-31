@@ -4,6 +4,13 @@ All notable changes to GitLink. Versions follow [Semantic Versioning](https://se
 beta (`0.x`): a minor bump can change behaviour. Engineering detail for each version — root causes, measurements and
 test notes — is kept in the version log in [CLAUDE.md](CLAUDE.md).
 
+## [0.10.1] — unreleased
+
+### Fixed
+- GitLink builds against UE 5.8's source-control provider interface while retaining earlier-engine compatibility.
+  Pending check-ins use the existing changed-file predicate; sync status remains unknown and deletion keeps the
+  existing hard-revert workflow.
+
 ## [0.10.0] — unreleased
 
 ### Fixed

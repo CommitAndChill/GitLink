@@ -1257,12 +1257,55 @@ auto FGitLink_Provider::UsesFileRevisions() const -> bool
 	return true;
 }
 
-auto FGitLink_Provider::IsAtLatestRevision() const -> TOptional<bool>
+#if UE_VERSION_OLDER_THAN(5, 8, 0)
+auto
+    FGitLink_Provider::
+    IsAtLatestRevision() const
+    -> TOptional<bool>
 {
-	return {};
+    return {};
 }
 
-auto FGitLink_Provider::GetNumLocalChanges() const -> TOptional<int>
+auto
+    FGitLink_Provider::
+    GetNumLocalChanges() const
+    -> TOptional<int>
+{
+    return Get_NumLocalChanges();
+}
+#else
+auto
+    FGitLink_Provider::
+    UsesSoftRevertOnDelete() const
+    -> bool
+{
+    return false;
+}
+
+auto
+    FGitLink_Provider::
+    HasChangesToSync() const
+    -> TOptional<bool>
+{
+    return {};
+}
+
+auto
+    FGitLink_Provider::
+    HasChangesToCheckIn() const
+    -> TOptional<bool>
+{
+    const auto Count = Get_NumLocalChanges();
+    if (!Count.IsSet())
+    { return {}; }
+    return Count.GetValue() > 0;
+}
+#endif
+
+auto
+    FGitLink_Provider::
+    Get_NumLocalChanges() const
+    -> TOptional<int>
 {
 	if (!_bGitRepositoryFound)
 	{ return {}; }

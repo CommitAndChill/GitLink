@@ -141,8 +141,17 @@ public:
 
 #if !UE_VERSION_OLDER_THAN(5, 1, 0)
 	auto UsesFileRevisions  () const -> bool override;
+#if UE_VERSION_OLDER_THAN(5, 8, 0)
 	auto IsAtLatestRevision () const -> TOptional<bool> override;
 	auto GetNumLocalChanges () const -> TOptional<int> override;
+#else
+	auto
+	UsesSoftRevertOnDelete() const -> bool override;
+	auto
+	HasChangesToSync() const -> TOptional<bool> override;
+	auto
+	HasChangesToCheckIn() const -> TOptional<bool> override;
+#endif
 #endif
 
 #if !UE_VERSION_OLDER_THAN(5, 2, 0)
@@ -283,6 +292,11 @@ public:
 	auto Was_RecentLocalLockOp(const FString& InAbsolutePath) const -> bool;
 
 private:
+#if !UE_VERSION_OLDER_THAN(5, 1, 0)
+	auto
+	Get_NumLocalChanges() const -> TOptional<int>;
+#endif
+
 	// Opens the libgit2 repository at ProjectDir (or the configured override) and caches the
 	// user / branch / remote metadata. Called by initial automatic Init and explicit Connect.
 	auto CheckRepositoryStatus() -> void;
