@@ -1257,12 +1257,16 @@ auto FGitLink_Provider::UsesFileRevisions() const -> bool
 	return true;
 }
 
+#if UE_VERSION_OLDER_THAN(5, 8, 0)
 auto FGitLink_Provider::IsAtLatestRevision() const -> TOptional<bool>
 {
 	return {};
 }
 
 auto FGitLink_Provider::GetNumLocalChanges() const -> TOptional<int>
+#else
+auto FGitLink_Provider::HasChangesToCheckIn() const -> TOptional<bool>
+#endif
 {
 	if (!_bGitRepositoryFound)
 	{ return {}; }
@@ -1275,7 +1279,24 @@ auto FGitLink_Provider::GetNumLocalChanges() const -> TOptional<int>
 		{
 			return InState->IsModified() || InState->IsAdded() || InState->IsDeleted();
 		});
+#if UE_VERSION_OLDER_THAN(5, 8, 0)
 	return Changed.Num();
+#else
+	return Changed.Num() > 0;
+#endif
+}
+#endif
+
+#if !UE_VERSION_OLDER_THAN(5, 8, 0)
+auto FGitLink_Provider::UsesSoftRevertOnDelete() const -> bool
+{
+	return false;
+}
+
+auto FGitLink_Provider::HasChangesToSync() const -> TOptional<bool>
+{
+	// Repository-wide incoming divergence is not tracked; unknown must not become "nothing to sync".
+	return {};
 }
 #endif
 

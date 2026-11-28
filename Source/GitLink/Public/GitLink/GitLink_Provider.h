@@ -141,8 +141,16 @@ public:
 
 #if !UE_VERSION_OLDER_THAN(5, 1, 0)
 	auto UsesFileRevisions  () const -> bool override;
+#if UE_VERSION_OLDER_THAN(5, 8, 0)
 	auto IsAtLatestRevision () const -> TOptional<bool> override;
 	auto GetNumLocalChanges () const -> TOptional<int> override;
+#endif
+#endif
+
+#if !UE_VERSION_OLDER_THAN(5, 8, 0)
+	auto UsesSoftRevertOnDelete() const -> bool override;
+	auto HasChangesToSync() const -> TOptional<bool> override;
+	auto HasChangesToCheckIn() const -> TOptional<bool> override;
 #endif
 
 #if !UE_VERSION_OLDER_THAN(5, 2, 0)

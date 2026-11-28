@@ -4,6 +4,12 @@ All notable changes to GitLink. Versions follow [Semantic Versioning](https://se
 beta (`0.x`): a minor bump can change behaviour. Engineering detail for each version — root causes, measurements and
 test notes — is kept in the version log in [CLAUDE.md](CLAUDE.md).
 
+## [0.8.3] - 2026-10-20
+
+### Fixed
+- Adapt to the UE 5.8 source-control provider interface while retaining the older-engine overrides.
+- Report check-in availability from cached modified, added and deleted files. Disconnected and incoming-sync availability remain unknown; deletion continues to use full revert.
+
 ## [0.8.2] — 2026-10-01
 
 ### Maintenance
